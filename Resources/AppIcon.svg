@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Typeback</title>
+  <defs>
+    <linearGradient id="rim" x2="1" y2="0">
+      <stop stop-color="#d6d7d9"/>
+      <stop offset=".5" stop-color="#f4f4f4"/>
+      <stop offset="1" stop-color="#d6d7d9"/>
+    </linearGradient>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".035" stop-color="#fafafb"/>
+      <stop offset=".65" stop-color="#fafafb"/>
+      <stop offset=".985" stop-color="#f5f5f6"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#292929"/>
+      <stop offset=".28" stop-color="#131313"/>
+      <stop offset=".65" stop-color="#0b0b0b"/>
+      <stop offset="1" stop-color="#060606"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <g id="background">
+    <rect x="100" y="500" width="824" height="440" rx="200" fill="#171719" opacity=".15" filter="url(#shadow)"/>
+    <rect x="100" y="100" width="824" height="824" rx="194" fill="url(#rim)"/>
+    <rect x="102" y="101" width="820" height="814" rx="192" fill="url(#face)"/>
+  </g>
+  <path id="mark" fill="url(#ink)" d="
+    M475 810 H512
+    A300 300 0 1 0 346 759.888
+    L330 808 L456 739 L375 649 L364 687.361
+    A231 231 0 1 1 549 738.018
+    V493 H658 V419 H366 V493 H475 Z"/>
+</svg>

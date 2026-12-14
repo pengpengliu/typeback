@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="212 210 600 600">
+  <title>Typeback</title>
+  <path id="mark" fill="#000" d="
+    M475 810 H512
+    A300 300 0 1 0 346 759.888
+    L330 808 L456 739 L375 649 L364 687.361
+    A231 231 0 1 1 549 738.018
+    V493 H658 V419 H366 V493 H475 Z"/>
+</svg>

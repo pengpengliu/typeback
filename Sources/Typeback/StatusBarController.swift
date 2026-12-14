@@ -30,12 +30,17 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     private func configureStatusItem() {
         guard let button = statusItem.button else { return }
 
-        if let image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "Typeback") {
-            image.isTemplate = true
-            button.image = image
-        } else {
+        let image = NSImage(data: Data(PackageResources.MenuBar_png))
+            ?? NSImage(systemSymbolName: "keyboard", accessibilityDescription: nil)
+        guard let image else {
             button.title = "TB"
+            return
         }
+
+        image.size = NSSize(width: 18, height: 18)
+        image.isTemplate = true
+        image.accessibilityDescription = "Typeback"
+        button.image = image
     }
 
     private func makeMenu() -> NSMenu {

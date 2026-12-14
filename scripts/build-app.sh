@@ -24,6 +24,7 @@ mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 
 ditto "$BIN_DIR/$APP_NAME" "$MACOS_DIR/$APP_NAME"
 ditto "$ROOT_DIR/Resources/Info.plist" "$CONTENTS_DIR/Info.plist"
+ditto "$ROOT_DIR/Resources/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
 
 if command -v codesign >/dev/null 2>&1; then
     codesign --force --sign - "$APP_DIR" >/dev/null

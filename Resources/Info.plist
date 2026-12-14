@@ -8,6 +8,8 @@
     <string>Typeback</string>
     <key>CFBundleExecutable</key>
     <string>Typeback</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon.icns</string>
     <key>CFBundleIdentifier</key>
     <string>dev.typeback.Typeback</string>
     <key>CFBundleInfoDictionaryVersion</key>
