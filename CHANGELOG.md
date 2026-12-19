@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- New app icon: a swallow returning home, standing for “typing back” to your default input source.
+- New app icon and mascot: a swallow returning to its nest, standing for “typing back” to your default input source.
 - New menu bar icon: a keyboard with a reset badge, drawn as a template image so it follows light and dark menu bars.
 - MIT license, bilingual README (English and 简体中文), contributing guide, code of conduct, security policy, and issue and pull request templates.
 - Release builds now ship a `Typeback.zip.sha256` checksum, and release notes are taken from this changelog.
