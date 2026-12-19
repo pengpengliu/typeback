@@ -1,37 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <title>Typeback</title>
   <defs>
-    <linearGradient id="rim" x2="1" y2="0">
-      <stop stop-color="#d6d7d9"/>
-      <stop offset=".5" stop-color="#f4f4f4"/>
-      <stop offset="1" stop-color="#d6d7d9"/>
-    </linearGradient>
-    <linearGradient id="face" x2="0" y2="1">
-      <stop stop-color="#ffffff"/>
-      <stop offset=".035" stop-color="#fafafb"/>
-      <stop offset=".65" stop-color="#fafafb"/>
-      <stop offset=".985" stop-color="#f5f5f6"/>
-      <stop offset="1" stop-color="#ffffff"/>
-    </linearGradient>
-    <linearGradient id="ink" x2="0" y2="1">
-      <stop stop-color="#292929"/>
-      <stop offset=".28" stop-color="#131313"/>
-      <stop offset=".65" stop-color="#0b0b0b"/>
-      <stop offset="1" stop-color="#060606"/>
-    </linearGradient>
     <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%">
       <feGaussianBlur stdDeviation="24"/>
     </filter>
   </defs>
   <g id="background">
     <rect x="100" y="500" width="824" height="440" rx="200" fill="#171719" opacity=".15" filter="url(#shadow)"/>
-    <rect x="100" y="100" width="824" height="824" rx="194" fill="url(#rim)"/>
-    <rect x="102" y="101" width="820" height="814" rx="192" fill="url(#face)"/>
+    <rect x="101" y="101" width="822" height="822" rx="193" fill="#fff" stroke="#dedede" stroke-width="2"/>
   </g>
-  <path id="mark" fill="url(#ink)" d="
-    M475 810 H512
-    A300 300 0 1 0 346 759.888
-    L330 808 L456 739 L375 649 L364 687.361
-    A231 231 0 1 1 549 738.018
-    V493 H658 V419 H366 V493 H475 Z"/>
+  <g id="mark" fill="#171717" transform="translate(117 117) scale(.70)">
+    <path id="swallow" fill-rule="evenodd" d="
+      M101 281
+      C167 378 325 552 357 544
+      C378 537 232 363 187 187
+      C243 329 419 617 580 633
+      Q573 601 595 573
+      C542 519 516 418 575 470
+      C544 443 512 373 519 344
+      C523 326 547 359 578 382
+      C723 483 828 587 796 676
+      C880 553 693 427 578 365
+      C535 321 501 254 512 221
+      C520 198 577 260 601 277
+      C556 220 510 159 517 122
+      C520 104 556 123 573 133
+      C731 223 915 465 846 624
+      C951 634 1014 737 960 812
+      L964 862
+      C874 743 821 822 765 866
+      Q763 888 787 908
+      C820 909 846 928 837 946
+      Q832 931 815 922
+      Q824 937 813 946
+      Q813 931 797 922
+      Q779 913 768 919
+      Q772 912 780 911
+      Q761 905 743 881
+      L723 891 Q730 909 746 916
+      C780 918 802 945 793 958
+      Q786 941 770 934
+      Q778 949 768 958
+      Q769 934 744 922
+      Q716 914 689 899
+      C553 902 462 761 397 665
+      C323 551 179 443 101 281 Z
+      M441 675
+      C550 751 631 765 725 727
+      C807 693 876 751 814 814
+      C746 886 693 904 619 872
+      C549 842 462 746 441 675 Z
+      M936 779
+      A12 12 0 1 1 948 777
+      A6.5 6.5 0 1 0 936 779 Z"/>
+    <path id="nest" d="M497 922 Q747 1098 999 922" fill="none"
+          stroke="#171717" stroke-width="18" stroke-linecap="round"/>
+  </g>
 </svg>
