@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Resources/AppIcon.svg" width="128" height="128" alt="Typeback 图标">
+  <img src="Resources/TypebackMark.svg" width="128" alt="Typeback 图标">
 </p>
 
 <h1 align="center">Typeback</h1>
@@ -22,16 +22,6 @@
 ---
 
 经常在中文输入法和 ABC 之间来回切换的人一定遇到过：回到键盘前敲一个快捷键或命令，结果打出来一串中文。Typeback 监听全局键盘活动，键盘闲置指定秒数后，自动把当前输入源切换回你选择的输入源（默认 ABC）。
-
-## 吉祥物
-
-<img src="docs/assets/mascot.svg" width="200" align="right" alt="Typeback 吉祥物：一只落回巢上的燕子">
-
-Typeback 的吉祥物是一只**归燕**。燕子不管飞多远，每年春天都会回到同一个巢。Typeback 对你的键盘做的也是同一件事：你可以切去拼音、日文或任何输入法，一旦停下来，它就把你带回 ABC 这个“家”。
-
-这只燕子也是 App 图标的主角，源文件在 [`Resources/TypebackMark.svg`](Resources/TypebackMark.svg)。
-
-<br clear="right">
 
 ## 功能
 

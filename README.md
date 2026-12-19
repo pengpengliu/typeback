@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Resources/AppIcon.svg" width="128" height="128" alt="Typeback icon">
+  <img src="Resources/TypebackMark.svg" width="128" alt="Typeback icon">
 </p>
 
 <h1 align="center">Typeback</h1>
@@ -22,16 +22,6 @@
 ---
 
 If you switch between a CJK input method and ABC all day, you know the moment: you come back to the keyboard, type a shortcut or a command, and get Chinese characters instead. Typeback watches global keyboard activity and, once the keyboard has been idle for a few seconds, quietly switches the current input source back to the one you choose (ABC by default).
-
-## Meet the mascot
-
-<img src="docs/assets/mascot.svg" width="200" align="right" alt="Typeback mascot: a swallow landing back on its nest">
-
-Typeback's mascot is a **returning swallow**. Swallows are famous for flying back to the same nest every spring, no matter how far they have travelled. Typeback does the same for your keyboard: wander off to Pinyin, Japanese, or any other input source, and once you pause, it brings you back home to ABC.
-
-The swallow also appears in the app icon. Its source is [`Resources/TypebackMark.svg`](Resources/TypebackMark.svg).
-
-<br clear="right">
 
 ## Features
 
