@@ -19,6 +19,10 @@ jobs:
       - name: Test
         run: swift test
 
+      - name: Check changelog entry
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: scripts/release-notes.sh "${GITHUB_REF_NAME#v}"
+
       - name: Set version from tag
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
@@ -32,15 +36,25 @@ jobs:
       - name: Package
         run: |
           ditto -c -k --sequesterRsrc --keepParent dist/Typeback.app dist/Typeback.zip
+          (cd dist && shasum -a 256 Typeback.zip > Typeback.zip.sha256)
           lipo -info dist/Typeback.app/Contents/MacOS/Typeback
+          cat dist/Typeback.zip.sha256
 
       - uses: actions/upload-artifact@v7
         with:
           name: Typeback
-          path: dist/Typeback.zip
+          path: |
+            dist/Typeback.zip
+            dist/Typeback.zip.sha256
 
       - name: Create release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/Typeback.zip --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          scripts/release-notes.sh "$VERSION" > dist/release-notes.md
+          gh release create "$GITHUB_REF_NAME" dist/Typeback.zip dist/Typeback.zip.sha256 \
+            --title "Typeback $VERSION" \
+            --notes-file dist/release-notes.md \
+            --generate-notes

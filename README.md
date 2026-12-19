@@ -1,82 +1,96 @@
-# Typeback
+<p align="center">
+  <img src="Resources/AppIcon.svg" width="128" height="128" alt="Typeback icon">
+</p>
 
-Typeback 是一个原生 macOS 菜单栏工具：全局键盘闲置指定秒数后，自动把当前输入源切换回用户选择的输入源，默认是 ABC。
+<h1 align="center">Typeback</h1>
 
-## 本地开发
+<p align="center">
+  A tiny native macOS menu bar app that switches your input source back to ABC after you stop typing.
+</p>
 
-运行测试：
+<p align="center">
+  <a href="https://github.com/pengpengliu/typeback/releases/latest"><img src="https://img.shields.io/github/v/release/pengpengliu/typeback?sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/pengpengliu/typeback/actions/workflows/build.yml"><img src="https://github.com/pengpengliu/typeback/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <img src="https://img.shields.io/badge/macOS-13%2B-blue" alt="macOS 13+">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/pengpengliu/typeback" alt="MIT License"></a>
+</p>
 
-```bash
-swift test
-```
+<p align="center">
+  English · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-运行开发版：
+---
 
-```bash
-swift run Typeback
-```
+If you switch between a CJK input method and ABC all day, you know the moment: you come back to the keyboard, type a shortcut or a command, and get Chinese characters instead. Typeback watches global keyboard activity and, once the keyboard has been idle for a few seconds, quietly switches the current input source back to the one you choose (ABC by default).
 
-开发版会调用 `NSApp.setActivationPolicy(.accessory)` 隐藏 Dock 图标。首次使用全局键盘监听前，需要在系统设置中授予 Accessibility 权限。
+## Features
 
-## 权限
+- **Idle reset**: switches back to your target input source after N seconds without a key press (default 10 s, configurable from 1 s to 1 h).
+- **Any target**: pick ABC, U.S., or any other enabled keyboard layout or input method.
+- **Menu bar only**: no Dock icon; enable or pause it from the menu bar at any time.
+- **Launch at login**: optional, synced with macOS Login Items.
+- **Native and lightweight**: Swift + AppKit/SwiftUI, universal binary for Apple Silicon and Intel, no network access, no analytics.
 
-Typeback 通过全局 `keyDown` 事件判断键盘闲置状态，因此需要 Accessibility 权限。
+## Installation
 
-授权路径：
+1. Download `Typeback.zip` from the [latest release](https://github.com/pengpengliu/typeback/releases/latest).
+2. Unzip it and move `Typeback.app` to `/Applications`.
+3. Open Typeback. The build is ad-hoc signed and not notarized yet, so macOS may block the first launch. Either go to **System Settings → Privacy & Security** and click **Open Anyway**, or run:
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Typeback.app
+   ```
+
+4. Grant Accessibility permission when prompted (see below).
+
+Requires macOS 13 Ventura or later.
+
+## Usage
+
+Click the Typeback icon in the menu bar to:
+
+- turn automatic switching on or off,
+- see the current target input source and idle timeout,
+- open **Settings…** to change the idle time, the target input source, and launch at login.
+
+## Permissions
+
+Typeback listens to global `keyDown` events to know when the keyboard is idle, so it needs **Accessibility** permission:
 
 ```text
-System Settings -> Privacy & Security -> Accessibility
+System Settings → Privacy & Security → Accessibility
 ```
 
-如果未授权，应用会继续常驻，但不会启动全局键盘监听。
+Without it, Typeback stays in the menu bar but does not start monitoring. After granting access, click “重新检查” (Recheck) in the settings window; no restart is needed.
 
-## 打包
+Typeback only records *that* a key was pressed, to reset its timer. It never reads, stores, or sends what you type.
 
-生成本地 `.app`：
+## Building from source
+
+Requirements: macOS 13+, Xcode 15+ (Swift 5.9+).
 
 ```bash
-scripts/build-app.sh
-```
+git clone https://github.com/pengpengliu/typeback.git
+cd typeback
 
-输出路径：
+swift test            # run unit tests
+swift run Typeback    # run a development build
+scripts/build-app.sh  # build dist/Typeback.app
 
-```text
-dist/Typeback.app
-```
-
-构建 Intel + Apple Silicon 通用版本：
-
-```bash
+# universal binary (Apple Silicon + Intel)
 ARCHS="arm64 x86_64" scripts/build-app.sh
 ```
 
-### GitHub Actions
+## Known limitations
 
-`.github/workflows/build.yml` 会在推送到 `main` 和提交 PR 时运行测试、构建通用 `.app`，并把 `Typeback.zip` 作为 workflow artifact 上传。
+- No per-app input source rules.
+- Mouse, trackpad, scrolling, and focus changes do not reset the idle timer.
+- Releases are ad-hoc signed; Developer ID signing and notarization are not set up yet.
 
-推送 `v*` 标签时会额外用标签号设置版本，并创建 GitHub Release：
+## Contributing
 
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
+Bug reports, ideas, and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, and note that this project follows a [Code of Conduct](CODE_OF_CONDUCT.md). Release history is in [CHANGELOG.md](CHANGELOG.md).
 
-第一版只覆盖本地开发构建和标准 Xcode 签名流程，不包含 Developer ID 分发。
+## License
 
-## 手动验证清单
-
-- 启动 `dist/Typeback.app` 后，菜单栏出现 Typeback 图标。
-- Dock 不显示 Typeback 图标。
-- 未授予 Accessibility 权限时，菜单和设置窗口显示权限缺失。
-- 授权后点击“重新检查”，监听无需重启即可生效。
-- 切换到非 ABC 输入源，停止键盘输入 10 秒后自动切回 ABC。
-- 修改闲置秒数后，新的计时立即生效。
-- 修改目标输入源后，下一次 idle reset 使用新目标。
-- 关闭“启用自动切换”后，不再监听和切换输入源。
-- 开机自动启动开关能同步系统登录项状态。
-
-## 当前限制
-
-- 不支持按应用设置不同输入法规则。
-- 鼠标、触控板、滚动和窗口焦点变化不会重置 idle timer。
-- 第一版只做本地 `.app` 打包和 ad-hoc 签名；正式分发仍需要 Developer ID 签名、公证和发布流程。
+[MIT](LICENSE) © 2026 Liu Pengpeng
