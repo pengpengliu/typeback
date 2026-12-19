@@ -23,8 +23,7 @@ let package = Package(
         ),
         .executableTarget(
             name: "Typeback",
-            dependencies: ["TypebackCore"],
-            resources: [.embedInCode("Resources/MenuBar.png")]
+            dependencies: ["TypebackCore"]
         ),
         .testTarget(
             name: "TypebackCoreTests",
