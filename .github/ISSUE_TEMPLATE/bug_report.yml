@@ -1,0 +1,51 @@
+name: Bug report / 问题反馈
+description: Something isn't working as expected. / 功能异常或与预期不符。
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please search existing issues first.
+        感谢反馈！提交前请先搜索是否已有相同 issue。
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / 发生了什么？
+      description: A clear description of the bug, and what you expected instead. / 描述问题，以及你期望的行为。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: |
+        1. Switch to Pinyin
+        2. Stop typing for 10 seconds
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Typeback version / 版本
+      placeholder: "0.1.2"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version / 系统版本
+      placeholder: "macOS 15.2 (Apple Silicon)"
+    validations:
+      required: true
+  - type: input
+    id: input-sources
+    attributes:
+      label: Input sources / 使用的输入法
+      description: Which input sources are enabled, and which one is the target? / 启用了哪些输入法，目标输入源是什么？
+      placeholder: "ABC, 简体拼音, Rime; target: ABC"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs / 截图或日志
+      description: Optional. You can drag images here. / 可选，可直接拖入图片。
