@@ -19,6 +19,8 @@ final class SettingsWindowController {
                 defer: false
             )
             window.title = "Typeback 设置"
+            window.isReleasedWhenClosed = false
+            window.isRestorable = false
             window.contentView = hostingView
             window.center()
             self.window = window
