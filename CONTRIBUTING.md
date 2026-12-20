@@ -12,7 +12,7 @@ By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Development setup
 
-Requirements: macOS 13+, Xcode 15+ (Swift 5.9+). Xcode 26+ is needed to compile the Liquid Glass icon (`Resources/Typeback.icon`); older Xcode falls back to the flat `AppIcon.icns`.
+Requirements: macOS 13+, Xcode 15+ (Swift 5.9+). Xcode 26+ on macOS 26 is needed to compile the Liquid Glass icon (`Resources/Typeback.icon`); older Xcode falls back to the flat `AppIcon.icns`.
 
 ```bash
 swift test            # unit tests (TypebackCore)

@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - New app icon: a white swallow on black, made with Icon Composer so it gets Liquid Glass and the light, dark and tinted styles on macOS 26. macOS 13–15 show a flat version of the same icon.
-- Building the app now needs Xcode 26 or later to include the new icon; older Xcode builds still work and use the flat icon.
+- Building the app now needs Xcode 26 on macOS 26 to include the new icon; older Xcode builds still work and use the flat icon.
 
 ## [0.1.2] - 2026-12-19
 

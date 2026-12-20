@@ -12,16 +12,14 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
 
-      # Typeback.icon (Icon Composer) needs actool from Xcode 26 or later.
-      - name: Select Xcode 26
-        run: |
-          XCODE="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
-          sudo xcode-select -s "$XCODE"
-          xcodebuild -version
+      # Typeback.icon (Icon Composer) needs actool from Xcode 26+ running on
+      # macOS 26; on macos-15 its AssetCatalogAgent crashes.
+      - name: Show Xcode version
+        run: xcodebuild -version
 
       - name: Test
         run: swift test

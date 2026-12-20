@@ -27,7 +27,7 @@ ditto "$ROOT_DIR/Resources/Info.plist" "$CONTENTS_DIR/Info.plist"
 ditto "$ROOT_DIR/Resources/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
 
 # Compile the Icon Composer icon (Liquid Glass, macOS 26+) into Assets.car.
-# Needs Xcode 26 or later; older systems fall back to AppIcon.icns.
+# Needs Xcode 26+ running on macOS 26; older systems fall back to AppIcon.icns.
 # Set REQUIRE_ICON_COMPOSER=1 to fail instead of skipping (CI does this).
 ICON_SRC="$ROOT_DIR/Resources/Typeback.icon"
 ICON_OUT="$ROOT_DIR/.build/icon"
@@ -45,10 +45,10 @@ if xcrun actool "$ICON_SRC" \
     ditto "$ICON_OUT/Assets.car" "$RESOURCES_DIR/Assets.car"
 else
     if [ "${REQUIRE_ICON_COMPOSER:-0}" = "1" ]; then
-        echo "error: could not compile Resources/Typeback.icon (needs Xcode 26+)" >&2
+        echo "error: could not compile Resources/Typeback.icon (needs Xcode 26+ on macOS 26)" >&2
         exit 1
     fi
-    echo "warning: skipping Typeback.icon (needs Xcode 26+); using AppIcon.icns only" >&2
+    echo "warning: skipping Typeback.icon (needs Xcode 26+ on macOS 26); using AppIcon.icns only" >&2
 fi
 
 if command -v codesign >/dev/null 2>&1; then
