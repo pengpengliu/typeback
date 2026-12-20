@@ -67,7 +67,7 @@ Typeback only records *that* a key was pressed, to reset its timer. It never rea
 
 ## Building from source
 
-Requirements: macOS 13+, Xcode 15+ (Swift 5.9+).
+Requirements: macOS 13+, Xcode 15+ (Swift 5.9+). Xcode 26+ is needed to compile the Liquid Glass icon (`Resources/Typeback.icon`); older Xcode falls back to the flat `AppIcon.icns`.
 
 ```bash
 git clone https://github.com/pengpengliu/typeback.git

@@ -1,15 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <title>Typeback</title>
-  <defs>
-    <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%">
-      <feGaussianBlur stdDeviation="24"/>
-    </filter>
-  </defs>
-  <g id="background">
-    <rect x="100" y="500" width="824" height="440" rx="200" fill="#171719" opacity=".15" filter="url(#shadow)"/>
-    <rect x="101" y="101" width="822" height="822" rx="193" fill="#fff" stroke="#dedede" stroke-width="2"/>
-  </g>
-  <g id="mark" fill="#171717" transform="translate(64 90) scale(.96)">
+  <!-- Flat fallback for macOS 13–15 (AppIcon.icns). The source of truth is Typeback.icon. -->
+  <rect id="background" x="100" y="100" width="824" height="824" rx="185" fill="#000"/>
+  <g id="mark" fill="#fff" transform="translate(512 512) scale(0.8047) translate(-479 -440)">
     <path id="swallow" d="
       M121.5 748.5
       C127 737 140 716 142 706

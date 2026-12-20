@@ -16,6 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Typeback.icon (Icon Composer) needs actool from Xcode 26 or later.
+      - name: Select Xcode 26
+        run: |
+          XCODE="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
       - name: Test
         run: swift test
 
@@ -31,13 +38,14 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $GITHUB_RUN_NUMBER" Resources/Info.plist
 
       - name: Build app
-        run: ARCHS="arm64 x86_64" scripts/build-app.sh
+        run: ARCHS="arm64 x86_64" REQUIRE_ICON_COMPOSER=1 scripts/build-app.sh
 
       - name: Package
         run: |
           ditto -c -k --sequesterRsrc --keepParent dist/Typeback.app dist/Typeback.zip
           (cd dist && shasum -a 256 Typeback.zip > Typeback.zip.sha256)
           lipo -info dist/Typeback.app/Contents/MacOS/Typeback
+          xcrun assetutil --info dist/Typeback.app/Contents/Resources/Assets.car | grep -m1 '"Name" : "Typeback"'
           cat dist/Typeback.zip.sha256
 
       - uses: actions/upload-artifact@v7

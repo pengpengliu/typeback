@@ -67,7 +67,7 @@ Typeback 只关心“有没有按键”来重置计时器，不会读取、保�
 
 ## 从源码构建
 
-环境要求：macOS 13+，Xcode 15+（Swift 5.9+）。
+环境要求：macOS 13+，Xcode 15+（Swift 5.9+）。编译 Liquid Glass 图标（`Resources/Typeback.icon`）需要 Xcode 26+；更早的 Xcode 会退回使用扁平的 `AppIcon.icns`。
 
 ```bash
 git clone https://github.com/pengpengliu/typeback.git
